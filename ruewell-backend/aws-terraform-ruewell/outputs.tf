@@ -1,0 +1,13 @@
+output "alb_dns_name" { value = aws_lb.api_alb.dns_name }
+output "alb_url" { value = "http://${aws_lb.api_alb.dns_name}" }
+output "route53_record" { value = try(aws_route53_record.api_record.fqdn, null) }
+output "ecr_repository_url" { value = try(aws_ecr_repository.repo.repository_url, null) }
+output "rds_endpoint" { value = aws_db_instance.postgres.address }
+output "db_name" { value = var.db_name }
+output "secrets_database_url_arn" { value = aws_secretsmanager_secret.db_url.arn }
+output "secrets_jwt_arn" { value = aws_secretsmanager_secret.jwt.arn }
+output "ecs_cluster_name" { value = aws_ecs_cluster.cluster.name }
+output "ecs_service_name" { value = aws_ecs_service.api_service.name }
+output "ecs_taskdef_arn" { value = aws_ecs_task_definition.api_task.arn }
+output "private_subnet_ids" { value = aws_subnet.private[*].id }
+output "ecs_security_group_id" { value = aws_security_group.ecs_tasks.id }

@@ -1,0 +1,15 @@
+// ===== src/modules/consultations/consultations.module.ts =====
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Consultation } from './entities/consultation.entity';
+import { Appointment } from '../appointments/entities/appointment.entity';
+import { ConsultationsService } from './consultations.service';
+import { ConsultationsController } from './consultations.controller';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Consultation, Appointment])],
+  providers: [ConsultationsService],
+  controllers: [ConsultationsController],
+  exports: [ConsultationsService],
+})
+export class ConsultationsModule {}
